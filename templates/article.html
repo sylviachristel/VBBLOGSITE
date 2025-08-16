@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+{% if article %}
+<h4>{{ article.title }}</h4>
+<hr>
+Writer: {{ article.author }} 
+<hr>
+Date: {{ article.created_date }}
+<hr>
+{# used safe here because of ckeditor. it could show it as the code in the template #}
+{{ article.content | safe}} 
+
+{% else %}
+<div class="alert alert-warning">Article Not Found</div>
+
+{% endif %}
+
+{% endblock body %}
+

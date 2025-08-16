@@ -1,0 +1,12 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    
+    {% for category, message in messages %}
+    <div class="alert alert-{{category}}" role="alert"> {# used category here because if there is an error, it will make it red in the category.#}
+    {{message}} {# in the .py file there are many flash messages. they are shown here.#}
+    </div>
+    {% endfor %}
+    
+  {% endif %}
+{% endwith %}
+
